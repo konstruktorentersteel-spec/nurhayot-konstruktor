@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ишанкулов Нурхаёт — Инженер-конструктор | CAD / ЕСКД / КОМПАС-3D</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-alt: #0f172a;
+      --card: #111c33;
+      --card-hover: #162442;
+      --border: #233352;
+      --text: #e6edf7;
+      --muted: #93a4be;
+      --accent: #0ea5e9;
+      --accent-hover: #38bdf8;
+      --accent-soft: rgba(14, 165, 233, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(35, 51, 82, 0.22) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(35, 51, 82, 0.22) 1px, transparent 1px);
+      background-size: 36px 36px;
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(1240px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 18, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.5px;
+    }
+    .brand-name { font-weight: 700; font-size: 16px; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #06121f;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+    h1 {
+      font-size: clamp(32px, 4.5vw, 48px);
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    .hero-role {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--accent-hover);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .hero-desc {
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 600px;
+      margin-bottom: 26px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #06121f;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent-hover); }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(17, 28, 51, 0.9);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-family: 'Consolas', 'Courier New', monospace;
+    }
+
+    /* Spec Card */
+    .spec-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .spec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      font-weight: 700;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 0;
+      border-bottom: 1px dashed rgba(35, 51, 82, 0.7);
+      font-size: 13.5px;
+    }
+    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-k { color: var(--muted); }
+    .spec-v { font-weight: 600; text-align: right; }
+
+    /* Stats Bar */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent-hover);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .stat-lbl { font-size: 12.5px; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 54px 0; }
+    .sec-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .sec-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-hover);
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--card-hover);
+    }
+    .card-img-wrap {
+      position: relative;
+      background: #ffffff;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-img-wrap.dark-bg {
+      background: #1e293b;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+      transition: transform 0.25s;
+    }
+    .card:hover .card-img-wrap img { transform: scale(1.03); }
+    .card-code {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(11, 18, 32, 0.85);
+      color: var(--accent-hover);
+      border: 1px solid rgba(14, 165, 233, 0.45);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-family: 'Consolas', monospace;
+      font-weight: 700;
+    }
+    .card-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(11, 18, 32, 0.9);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-cat {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(35, 51, 82, 0.8);
+      font-size: 12px;
+    }
+    .card-meta { color: var(--muted); font-family: 'Consolas', monospace; }
+    .card-more {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--accent-hover);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .card-more:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+    /* Experience Timeline */
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 16px;
+      padding-left: 26px;
+      border-left: 2px solid var(--border);
+    }
+    .tl-item {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -34px;
+      top: 22px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+    .tl-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+    .tl-company { font-size: 16.5px; font-weight: 700; color: var(--text); }
+    .tl-date {
+      font-size: 12px;
+      font-family: 'Consolas', monospace;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .tl-role { font-size: 14px; color: var(--accent-hover); font-weight: 600; margin-bottom: 4px; }
+    .tl-dept { font-size: 13px; color: var(--muted); }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .srv-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .srv-num {
+      font-family: 'Consolas', monospace;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .srv-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .srv-desc { font-size: 13.5px; color: var(--muted); }
+
+    /* Contact */
+    .contact-box {
+      background: linear-gradient(135deg, #111c33 0%, #0d223f 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .contact-box h2 { font-size: 26px; margin-bottom: 8px; }
+    .contact-box p { color: var(--muted); max-width: 560px; font-size: 14.5px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(5, 10, 20, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-dialog {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 1050px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .modal-close {
+      position: sticky;
+      top: 12px;
+      float: right;
+      margin: 12px 12px 0 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(11, 18, 32, 0.9);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .modal-close:hover { border-color: var(--accent); color: var(--accent-hover); }
+    .modal-img-wrap {
+      background: #ffffff;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-img-wrap.dark-bg { background: #1e293b; }
+    .modal-img-wrap img {
+      max-height: 68vh;
+      width: auto;
+      object-fit: contain;
+    }
+    .modal-info { padding: 20px 24px 24px; }
+    .modal-info h3 { font-size: 20px; margin-bottom: 6px; }
+    .modal-info p { color: var(--muted); font-size: 14px; margin-bottom: 10px; }
+    .modal-meta {
+      font-family: 'Consolas', monospace;
+      font-size: 12.5px;
+      color: var(--accent-hover);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid, .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .grid, .services-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .contact-box { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-badge">ИН</div>
+        <div>
+          <div class="brand-name" data-i18n="brand_name">Ишанкулов Нурхаёт</div>
+          <div class="brand-sub">CAD / ЕСКД / КОМПАС-3D</div>
+        </div>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#models" data-i18n="nav_models">3D Моделлар</a>
+          <a href="#drawings" data-i18n="nav_drawings">Чизмалар (ВО/СБ)</a>
+          <a href="#experience" data-i18n="nav_exp">Тажриба</a>
+          <a href="#services" data-i18n="nav_services">Хизматлар</a>
+          <a href="#contact" data-i18n="nav_contact">Боғланиш</a>
+        </nav>
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="uz">UZ</button>
+          <button class="lang-btn" data-lang="ru">RU</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span data-i18n="status">Фриланс буюртмалар ва лойиҳалар учун очиқ</span>
+            </div>
+            <h1 data-i18n="hero_name">Ишанкулов Нурхаёт</h1>
+            <div class="hero-role" data-i18n="hero_role">
+              Инженер-конструктор | Металлоконструкциялар, босим остидаги идишлар ва иссиқлик ускуналари
+            </div>
+            <p class="hero-desc" data-i18n="hero_desc">
+              Техник топшириқдан тортиб ишлаб чиқариш цехига тайёр конструкторлик ҳужжатлари (КД), 3D моделлар, мустаҳкамлик ва иссиқлик ҳисоб-китобларигача тўлиқ лойиҳалаш.
+            </p>
+            <div class="hero-actions">
+              <a href="https://t.me/nurhayot90" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="btn_order">
+                Буюртма бериш (Telegram)
+              </a>
+              <a href="#drawings" class="btn btn-outline" data-i18n="btn_drawings">
+                Чизма намуналари (ВО/СБ)
+              </a>
+            </div>
+            <div class="tags">
+              <span class="tag">Компас-3D</span>
+              <span class="tag">ЕСКД</span>
+              <span class="tag">O'z DSt 1138:2017</span>
+              <span class="tag">UzTR.493-019:2025</span>
+              <span class="tag">ГОСТ 34347-2017</span>
+              <span class="tag">09Г2С / Ст3сп5 / AISI 321</span>
+            </div>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-head">
+              <span data-i18n="spec_title">СПЕЦИФИКАЦИЯ / ПРОФИЛЬ</span>
+              <span>КОМПАС-3D</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k" data-i18n="spec_k1">Тажриба</span>
+              <span class="spec-v" data-i18n="spec_v1">11+ йил (2015–2026)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k" data-i18n="spec_k2">Йўналиш</span>
+              <span class="spec-v" data-i18n="spec_v2">Босим остидаги идишлар, резервуарлар</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k" data-i18n="spec_k3">СУГ қатори</span>
+              <span class="spec-v" data-i18n="spec_v3">5 м³ — 100 м³ (1 ва 2 деворли)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k" data-i18n="spec_k4">Ускуналар</span>
+              <span class="spec-v" data-i18n="spec_v4">Ресивер, буфер бак, теплообменник, силос</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k" data-i18n="spec_k5">Ҳужжатлар</span>
+              <span class="spec-v" data-i18n="spec_v5">СБ, ВО, Деталировка, Спецификация</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-k" data-i18n="spec_k6">Алоқа</span>
+              <span class="spec-v">@nurhayot90</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <div class="stat-num">11+</div>
+            <div class="stat-lbl" data-i18n="st_1">йил муҳандислик тажрибаси</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">20+</div>
+            <div class="stat-lbl" data-i18n="st_2">3D модел намуналари</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">48+</div>
+            <div class="stat-lbl" data-i18n="st_3">Ишчи чизмалар (ВО / СБ)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">5</div>
+            <div class="stat-lbl" data-i18n="st_4">Йирик саноат корхоналари</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Models Section -->
+    <section id="models">
+      <div class="container">
+        <div class="sec-kicker" data-i18n="m_kicker">3D МОДЕЛЛАР ВА ЛОЙИҲАЛАР</div>
+        <h2 class="sec-title" data-i18n="m_title">Бажарилган 3D конструкторлик ишлари</h2>
+        <p class="sec-desc" data-i18n="m_desc">
+          КОМПАС-3D муҳитида ишлаб чиқилган резервуарлар, контейнер-цистерналар, технологик аппаратлар, қалиплар ва модулли ёқилғи блоклари. Катталаштириб кўриш учун расм устига босинг.
+        </p>
+
+        <div class="filter-bar" id="modelFilters">
+          <button class="filter-btn active" data-filter="all" data-i18n="f_all">Барчаси</button>
+          <button class="filter-btn" data-filter="sug" data-i18n="f_sug">СУГ ва Резервуарлар</button>
+          <button class="filter-btn" data-filter="equip" data-i18n="f_equip">Иссиқлик ва Сепараторлар</button>
+          <button class="filter-btn" data-filter="spec" data-i18n="f_spec">Махсус идишлар ва Оснастка</button>
+        </div>
+
+        <div class="grid" id="modelsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Drawings Section -->
+    <section id="drawings" style="background: rgba(15, 23, 42, 0.55); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="container">
+        <div class="sec-kicker" data-i18n="d_kicker">ЕСКД ЧИЗМА НАМУНАЛАРИ (ВО / СБ)</div>
+        <h2 class="sec-title" data-i18n="d_title">Ишчи чизмалар галереяси</h2>
+        <p class="sec-desc" data-i18n="d_desc">
+          Ишлаб чиқариш цехига тайёр умумий кўриниш (ВО) ва йиғма чизмалар (СБ): СУГ резервуарлари (10–100 м³), ҳаво ресиверлари (0,5–50 м³), буферный баклар (100–2000 л), иссиқлик алмашиниш аппаратлари ва технологик ускуналар.
+        </p>
+
+        <div class="filter-bar" id="drawingFilters">
+          <button class="filter-btn active" data-filter="all" data-i18n="df_all">Барча чизмалар</button>
+          <button class="filter-btn" data-filter="sug" data-i18n="df_sug">СУГ резервуарлари</button>
+          <button class="filter-btn" data-filter="resiver" data-i18n="df_res">Ҳаво ресиверлари</button>
+          <button class="filter-btn" data-filter="buffer" data-i18n="df_buf">Буферный баклар</button>
+          <button class="filter-btn" data-filter="heat" data-i18n="df_heat">Теплообменниклар</button>
+          <button class="filter-btn" data-filter="other" data-i18n="df_other">Силос, Опалубка ва Бошқалар</button>
+        </div>
+
+        <div class="grid" id="drawingsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <div class="container">
+        <div class="sec-kicker" data-i18n="e_kicker">КАСБИЙ ФАОЛИЯТ</div>
+        <h2 class="sec-title" data-i18n="e_title">Иш тажрибаси (2015–2026)</h2>
+        <p class="sec-desc" data-i18n="e_desc">
+          Ўзбекистоннинг йирик саноат ва машинасозлик корхоналарида 11 йилдан ортиқ амалий конструкторлик тажрибаси.
+        </p>
+
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" style="background: rgba(15, 23, 42, 0.55); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="container">
+        <div class="sec-kicker" data-i18n="s_kicker">ХИЗМАТЛАР</div>
+        <h2 class="sec-title" data-i18n="s_title">Қандай лойиҳаларни бажараман?</h2>
+        <div class="services-grid">
+          <div class="srv-card">
+            <div class="srv-num">01</div>
+            <div class="srv-title" data-i18n="s1_t">Босим остидаги идишлар ва СУГ резервуарлари</div>
+            <div class="srv-desc" data-i18n="s1_d">1 ва 2 деворли ер ости/ер усти СУГ резервуарлари (5–100 м³), ҳаво ресиверлари, дренаж ва метанол сиғимлари учун тўлиқ КД.</div>
+          </div>
+          <div class="srv-card">
+            <div class="srv-num">02</div>
+            <div class="srv-title" data-i18n="s2_t">Иссиқлик ускуналари ва Буферный баклар</div>
+            <div class="srv-desc" data-i18n="s2_d">Қобиқ-қувурли иссиқлик алмашиниш аппаратлари (ТПГ), сепараторлар ва 100–2000 литрли буферный баклар лойиҳалаш.</div>
+          </div>
+          <div class="srv-card">
+            <div class="srv-num">03</div>
+            <div class="srv-title" data-i18n="s3_t">3D модел, Деталировка ва Спецификация</div>
+            <div class="srv-desc" data-i18n="s3_d">КОМПАС-3D да тўлиқ йиғма 3D моделлар, DXF/STEP файллар, ЕСКД бўйича чизмалар, материаллар сарфи ва мустаҳкамлик ҳисоби.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2 data-i18n="c_title">Лойиҳа ёки буюртма бўйича боғланинг</h2>
+            <p data-i18n="c_desc">
+              Техник топшириқ (ТЗ), эскиз ёки опросный листни Telegram орқали юборинг — муддат ва нарх бўйича тезкор жавоб бераман.
+            </p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="https://t.me/nurhayot90" target="_blank" rel="noopener" class="btn btn-primary">
+              Telegram: @nurhayot90
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span data-i18n="footer">© 2026 Ишанкулов Нурхаёт — Инженер-конструктор | CAD / ЕСКД / КОМПАС-3D</span>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <div class="modal-img-wrap" id="modalImgWrap">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-info">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="modal-meta" id="modalMeta"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      uz: {
+        brand_name: "Ишанкулов Нурхаёт",
+        nav_models: "3D Моделлар",
+        nav_drawings: "Чизмалар (ВО/СБ)",
+        nav_exp: "Тажриба",
+        nav_services: "Хизматлар",
+        nav_contact: "Боғланиш",
+        status: "Фриланс буюртмалар ва лойиҳалар учун очиқ",
+        hero_name: "Ишанкулов Нурхаёт",
+        hero_role: "Инженер-конструктор | Металлоконструкциялар, босим остидаги идишлар ва иссиқлик ускуналари",
+        hero_desc: "Техник топшириқдан тортиб ишлаб чиқариш цехига тайёр конструкторлик ҳужжатлари (КД), 3D моделлар, мустаҳкамлик ва иссиқлик ҳисоб-китобларигача тўлиқ лойиҳалаш.",
+        btn_order: "Буюртма бериш (Telegram)",
+        btn_drawings: "Чизма намуналари (ВО/СБ)",
+        spec_title: "СПЕЦИФИКАЦИЯ / ПРОФИЛЬ",
+        spec_k1: "Тажриба", spec_v1: "11+ йил (2015–2026)",
+        spec_k2: "Йўналиш", spec_v2: "Босим остидаги идишлар, резервуарлар",
+        spec_k3: "СУГ қатори", spec_v3: "5 м³ — 100 м³ (1 ва 2 деворли)",
+        spec_k4: "Ускуналар", spec_v4: "Ресивер, буфер бак, теплообменник, силос",
+        spec_k5: "Ҳужжатлар", spec_v5: "СБ, ВО, Деталировка, Спецификация",
+        spec_k6: "Алоқа", spec_v6: "@nurhayot90",
+        st_1: "йил муҳандислик тажрибаси",
+        st_2: "3D модел намуналари",
+        st_3: "Ишчи чизмалар (ВО / СБ)",
+        st_4: "Йирик саноат корхоналари",
+        m_kicker: "3D МОДЕЛЛАР ВА ЛОЙИҲАЛАР",
+        m_title: "Бажарилган 3D конструкторлик ишлари",
+        m_desc: "КОМПАС-3D муҳитида ишлаб чиқилган резервуарлар, контейнер-цистерналар, технологик аппаратлар, қалиплар ва модулли ёқилғи блоклари. Катталаштириб кўриш учун расм устига босинг.",
+        f_all: "Барчаси", f_sug: "СУГ ва Резервуарлар", f_equip: "Иссиқлик ва Сепараторлар", f_spec: "Махсус идишлар ва Оснастка",
+        d_kicker: "ЕСКД ЧИЗМА НАМУНАЛАРИ (ВО / СБ)",
+        d_title: "Ишчи чизмалар галереяси",
+        d_desc: "Ишлаб чиқариш цехига тайёр умумий кўриниш (ВО) ва йиғма чизмалар (СБ): СУГ резервуарлари (10–100 м³), ҳаво ресиверлари (0,5–50 м³), буферный баклар (100–2000 л), иссиқлик алмашиниш аппаратлари ва технологик ускуналар.",
+        df_all: "Барча чизмалар", df_sug: "СУГ резервуарлари", df_res: "Ҳаво ресиверлари", df_buf: "Буферный баклар", df_heat: "Теплообменниклар", df_other: "Силос, Опалубка ва Бошқалар",
+        e_kicker: "КАСБИЙ ФАОЛИЯТ",
+        e_title: "Иш тажрибаси (2015–2026)",
+        e_desc: "Ўзбекистоннинг йирик саноат ва машинасозлик корхоналарида 11 йилдан ортиқ амалий конструкторлик тажрибаси.",
+        s_kicker: "ХИЗМАТЛАР",
+        s_title: "Қандай лойиҳаларни бажараман?",
+        s1_t: "Босим остидаги идишлар ва СУГ резервуарлари",
+        s1_d: "1 ва 2 деворли ер ости/ер усти СУГ резервуарлари (5–100 м³), ҳаво ресиверлари, дренаж ва метанол сиғимлари учун тўлиқ КД.",
+        s2_t: "Иссиқлик ускуналари ва Буферный баклар",
+        s2_d: "Қобиқ-қувурли иссиқлик алмашиниш аппаратлари (ТПГ), сепараторлар ва 100–2000 литрли буферный баклар лойиҳалаш.",
+        s3_t: "3D модел, Деталировка ва Спецификация",
+        s3_d: "КОМПАС-3D да тўлиқ йиғма 3D моделлар, DXF/STEP файллар, ЕСКД бўйича чизмалар, материаллар сарфи ва мустаҳкамлик ҳисоби.",
+        c_title: "Лойиҳа ёки буюртма бўйича боғланинг",
+        c_desc: "Техник топшириқ (ТЗ), эскиз ёки опросный листни Telegram орқали юборинг — муддат ва нарх бўйича тезкор жавоб бераман.",
+        footer: "© 2026 Ишанкулов Нурхаёт — Инженер-конструктор | CAD / ЕСКД / КОМПАС-3D",
+        more: "Батафсил"
+      },
+      ru: {
+        brand_name: "Ишанкулов Нурхаёт",
+        nav_models: "3D Модели",
+        nav_drawings: "Чертежи (ВО/СБ)",
+        nav_exp: "Опыт",
+        nav_services: "Услуги",
+        nav_contact: "Контакты",
+        status: "Открыт к фриланс-заказам и проектам",
+        hero_name: "Ишанкулов Нурхаёт",
+        hero_role: "Инженер-конструктор | Металлоконструкции, сосуды под давлением и теплообменное оборудование",
+        hero_desc: "Полный цикл проектирования: от технического задания до готовой к производству конструкторской документации (КД), 3D-моделей, прочностных и тепловых расчётов.",
+        btn_order: "Заказать (Telegram)",
+        btn_drawings: "Примеры чертежей (ВО/СБ)",
+        spec_title: "СПЕЦИФИКАЦИЯ / ПРОФИЛЬ",
+        spec_k1: "Опыт работы", spec_v1: "11+ лет (2015–2026)",
+        spec_k2: "Направление", spec_v2: "Сосуды под давлением, резервуары",
+        spec_k3: "Ряд СУГ", spec_v3: "5 м³ — 100 м³ (1- и 2-стенные)",
+        spec_k4: "Оборудование", spec_v4: "Ресиверы, буферные баки, теплообменники, силосы",
+        spec_k5: "Документация", spec_v5: "СБ, ВО, Деталировка, Спецификация",
+        spec_k6: "Связь", spec_v6: "@nurhayot90",
+        st_1: "лет инженерного опыта",
+        st_2: "3D-моделей в портфолио",
+        st_3: "Рабочих чертежей (ВО / СБ)",
+        st_4: "Крупных промпредприятий",
+        m_kicker: "3D МОДЕЛИ И ПРОЕКТЫ",
+        m_title: "Выполненные 3D конструкторские работы",
+        m_desc: "Резервуары, контейнер-цистерны, технологические аппараты, опалубки и модульные топливные блоки, разработанные в КОМПАС-3D. Нажмите на изображение для увеличения.",
+        f_all: "Все", f_sug: "СУГ и Резервуары", f_equip: "Теплообмен и Сепараторы", f_spec: "Спецёмкости и Оснастка",
+        d_kicker: "ПРИМЕРЫ ЧЕРТЕЖЕЙ ЕСКД (ВО / СБ)",
+        d_title: "Галерея рабочих чертежей",
+        d_desc: "Готовые к производству чертежи общего вида (ВО) и сборочные чертежи (СБ): резервуары СУГ (10–100 м³), ресиверы воздуха (0,5–50 м³), буферные баки (100–2000 л), теплообменники и технологическое оборудование.",
+        df_all: "Все чертежи", df_sug: "Резервуары СУГ", df_res: "Ресиверы воздуха", df_buf: "Буферные баки", df_heat: "Теплообменники", df_other: "Силос, Опалубка и Прочее",
+        e_kicker: "ПРОФЕССИОНАЛЬНЫЙ ПУТЬ",
+        e_title: "Опыт работы (2015–2026)",
+        e_desc: "Более 11 лет практического конструкторского опыта на крупных промышленных и машиностроительных предприятиях Узбекистана.",
+        s_kicker: "УСЛУГИ",
+        s_title: "Какие проекты я выполняю?",
+        s1_t: "Сосуды под давлением и резервуары СУГ",
+        s1_d: "Полная КД на 1- и 2-стенные подземные и наземные резервуары СУГ (5–100 м³), ресиверы воздуха, дренажные и метанольные ёмкости.",
+        s2_t: "Тепловое оборудование и буферные баки",
+        s2_d: "Проектирование кожухотрубчатых теплообменников (ТПГ), сепараторов и буферных баков объёмом от 100 до 2000 литров.",
+        s3_t: "3D-модели, деталировка и спецификации",
+        s3_d: "Сборочные 3D-модели в КОМПАС-3D, файлы DXF/STEP, чертежи по ЕСКД, расчёты массы, материалов и прочности.",
+        c_title: "Свяжитесь для расчёта и заказа",
+        c_desc: "Отправьте техническое задание (ТЗ), эскиз или опросный лист в Telegram — оперативно отвечу по срокам и стоимости.",
+        footer: "© 2026 Ишанкулов Нурхаёт — Инженер-конструктор | CAD / ЕСКД / КОМПАС-3D",
+        more: "Подробнее"
+      }
+    };
+
+    const EXPERIENCE = [
+      {
+        date: "07.2026 — ҳозиргача / н.в.",
+        company: "«EVROKANAT» МЧЖ / ООО",
+        role_uz: "Бош конструктор",
+        role_ru: "Главный конструктор",
+        dept_uz: "Конструкторлик йўналиши",
+        dept_ru: "Конструкторское направление"
+      },
+      {
+        date: "09.2025 — 06.2026",
+        company: "«SHELF VOSTOK» МЧЖ ҚК / СП ООО",
+        role_uz: "Муҳандис",
+        role_ru: "Инженер",
+        dept_uz: "Техник ва муҳандислик бўлими",
+        dept_ru: "Инженерно-технический отдел"
+      },
+      {
+        date: "02.2021 — 08.2025",
+        company: "«ENTER STEEL» МЧЖ ХК / ИП ООО",
+        role_uz: "Муҳандис-конструктор",
+        role_ru: "Инженер-конструктор",
+        dept_uz: "Идишлар ва қозонхоналарни лойиҳалаш бўлими",
+        dept_ru: "Отдел проектирования сосудов и котельного оборудования"
+      },
+      {
+        date: "08.2016 — 02.2021",
+        company: "«Олмалиқ кон-металлургия комбинати» АЖ (ОКМК) / АО «АГМК»",
+        role_uz: "Муҳандис-конструктор",
+        role_ru: "Инженер-конструктор",
+        dept_uz: "Бош механик хизмати",
+        dept_ru: "Служба главного механика"
+      },
+      {
+        date: "03.2015 — 02.2016",
+        company: "«Ўзбеккимёмаш заводи» ОАЖ («ОРС» ШК) / АО «Завод Узбекхиммаш»",
+        role_uz: "Муҳандис-конструктор",
+        role_ru: "Инженер-конструктор",
+        dept_uz: "Конструкторлик бўлими",
+        dept_ru: "Конструкторский отдел"
+      }
+    ];
+
+    const MODELS = [
+      { img: "images/sug-5.jpg", dark: false, cat: "sug", code: "СУГ-5", badge: "5 м³", title_uz: "СУГ сақлаш резервуари 5 м³", title_ru: "Резервуар хранения СУГ 5 м³", desc_uz: "Горизонтал цилиндрик бир деворли резервуар. Эллиптик тублар, технологик люк-лаз ва эгарли таянчлар билан.", desc_ru: "Горизонтальный цилиндрический одностенный резервуар с эллиптическими днищами, люком-лазом и седловыми опорами.", meta: "КОМПАС-3D / ЕСКД" },
+      { img: "images/sug-10.jpg", dark: false, cat: "sug", code: "СУГ-10", badge: "10 м³", title_uz: "Икки деворли ер ости СУГ резервуари 10 м³", title_ru: "Двухстенный подземный резервуар СУГ 10 м³", desc_uz: "АГЗС ва саноат объектлари учун юқори хавфсизликка эга икки деворли резервуар.", desc_ru: "Двухстенный подземный резервуар повышенной безопасности для АГЗС и промышленных объектов.", meta: "КОМПАС-3D / ЕСКД" },
+      { img: "images/sug-16.jpg", dark: false, cat: "sug", code: "СУГ-16", badge: "16 м³", title_uz: "Икки деворли ер ости СУГ резервуари 16 м³", title_ru: "Двухстенный подземный резервуар СУГ 16 м³", desc_uz: "Икки деворли ер ости СУГ резервуарининг тўлиқ 3D йиғма модели.", desc_ru: "Полная 3D сборочная модель двухстенного подземного резервуара СУГ 16 м³.", meta: "КОМПАС-3D / ЕСКД" },
+      { img: "images/sug-25.jpg", dark: false, cat: "sug", code: "СУГ-25", badge: "25 м³", title_uz: "Бир деворли СУГ резервуари 25 м³", title_ru: "Одностенный резервуар СУГ 25 м³", desc_uz: "Газ таъминоти базалари ва АГЗС учун 25 м³ ҳажмли резервуар.", desc_ru: "Резервуар 25 м³ для баз газоснабжения и АГЗС.", meta: "КОМПАС-3D / ЕСКД" },
+      { img: "images/sug-50.jpg", dark: false, cat: "sug", code: "СУГ-50/100", badge: "50–100 м³", title_uz: "Катта ҳажмли СУГ резервуари (50/100 м³)", title_ru: "Крупногабаритный резервуар СУГ (50/100 м³)", desc_uz: "Узайтирилган корпусли ва 2 та эгарли таянчга эга саноат резервуари.", desc_ru: "Промышленный резервуар с удлинённым корпусом на двух седловых опорах.", meta: "КОМПАС-3D / ЕСКД" },
+      { img: "images/heatexchanger-1.png", dark: false, cat: "equip", code: "ТПГ-1", badge: "Теплообмен", title_uz: "Қобиқ-қувурли иссиқлик алмашиниш аппарати (1-вариант)", title_ru: "Кожухотрубчатый теплообменник (вариант 1)", desc_uz: "Юқори босимли фланец бирикмалари ва эгарли таянчларга эга горизонтал теплообменник.", desc_ru: "Горизонтальный кожухотрубчатый теплообменник с фланцевыми соединениями и седловыми опорами.", meta: "КОМПАС-3D / ЕСКД" },
+      { img: "images/heatexchanger-2.png", dark: false, cat: "equip", code: "ТПГ-2", badge: "Теплообмен", title_uz: "Қобиқ-қувурли иссиқлик алмашиниш аппарати (2-вариант)", title_ru: "Кожухотрубчатый теплообменник (вариант 2)", desc_uz: "Саноат иссиқлик алмашиниш тизимлари учун ишлаб чиқилган 3D модел.", desc_ru: "3D-модель теплообменника для промышленных систем теплообмена.", meta: "КОМПАС-3D / ЕСКД" },
+      { img: "images/skid-tank.png", dark: false, cat: "spec", code: "SKID-20", badge: "20 м³", title_uz: "Рамали ёқилғи резервуари", title_ru: "Рамный топливный резервуар", desc_uz: "Металл рамага ўрнатилган горизонтал технологик сиғим.", desc_ru: "Горизонтальная технологическая ёмкость на силовой металлической раме.", meta: "КОМПАС-3D / ЕСКД" },
+      { img: "images/separator-skid.jpg", dark: false, cat: "equip", code: "SEP-BLOCK", badge: "Блок-модуль", title_uz: "Сепаратор ва фильтрлаш блоки", title_ru: "Блок сепарации и фильтрации", desc_uz: "Қувур боғламаси (обвязка) ва арматуралари билан рамадаги сепаратор блоки.", desc_ru: "Сепараторный блок на раме с полной трубной обвязкой и запорной арматурой.", meta: "КОМПАС-3D / ЕСКД" },
+      { img: "images/model-tank-container.jpg", dark: true, cat: "spec", code: "TANK-25", badge: "25 м³", title_uz: "Контейнер-цистерна 25 м³", title_ru: "Контейнер-цистерна 25 м³", desc_uz: "Кўк металл каркасли (рамали) 25 м³ контейнер-цистерна 3D модели.", desc_ru: "3D-модель контейнер-цистерны 25 м³ в синем силовом металлическом каркасе.", meta: "ENTER STEEL / КОМПАС-3D" },
+      { img: "images/model-rvs-spiral.jpg", dark: true, cat: "sug", code: "РВС-3D", badge: "Кесимда", title_uz: "Вертикал резервуар (спираль зинапояли, кесимда)", title_ru: "Вертикальный резервуар (спиральная лестница, в разрезе)", desc_uz: "Ички ферма конструкцияси, марказий устун ва кўп қаватли спираль зинапояга эга РВС.", desc_ru: "РВС с внутренней фермой, центральной стойкой и многоярусной спиральной лестницей.", meta: "КОМПАС-3D / Разрез" },
+      { img: "images/model-cooling-frame.jpg", dark: true, cat: "equip", code: "COOL-3D", badge: "Рама", title_uz: "Металл конструкцияли совутиш/технологик қурилма", title_ru: "Технологический блок / аппарат воздушного охлаждения", desc_uz: "Юқори панжарали рама, фланцли уланмалар ва тиргакли устунлар билан.", desc_ru: "Блок на опорных колоннах с фланцевыми соединениями и силовым каркасом.", meta: "КОМПАС-3D" },
+      { img: "images/model-fuel-module-trk.jpg", dark: false, cat: "sug", code: "КАЗС-ТРК", badge: "Модуль", title_uz: "ТРК блокли модулли ёқилғи резервуари", title_ru: "Модульный топливный блок с ТРК", desc_uz: "Горизонтал резервуар, насос-қувур боғламаси, соябон ва ёқилғи тарқатиш устуни (ТРК) билан.", desc_ru: "Горизонтальный резервуар с насосным узлом, навесом, лестницей и ТРК.", meta: "КОМПАС-3D" },
+      { img: "images/model-rgs-platform.jpg", dark: false, cat: "sug", code: "РГС-ПЛ", badge: "Майдонча", title_uz: "Хизмат майдончали горизонтал резервуар", title_ru: "Горизонтальный резервуар с площадкой обслуживания", desc_uz: "Устки ўтиш кўприги, 3 та нафас олиш қувури ва ускуналар блоки билан.", desc_ru: "С верхним мостиком, 3 дыхательными трубами и блоком оборудования.", meta: "КОМПАС-3D" },
+      { img: "images/model-semitrailer-tank.jpg", dark: false, cat: "spec", code: "ППЦ-3", badge: "3 ўқли", title_uz: "3 ўқли ярим тиркама-цистерна", title_ru: "Трёхосная полуприцеп-цистерна", desc_uz: "Қопламали/изоляцияли цилиндрик цистерна ва юриш қисми 3D модели.", desc_ru: "3D-модель полуприцепа-цистерны с защитным кожухом и трёхосной тележкой.", meta: "КОМПАС-3D" },
+      { img: "images/model-rgs-long.jpg", dark: true, cat: "sug", code: "РГС-L", badge: "Тўлиқ", title_uz: "Узун горизонтал резервуар (тўлиқ кўриниш)", title_ru: "Длинный горизонтальный резервуар (общий вид)", desc_uz: "Ҳимоя қутиси (колодец) ва люкли горизонтал ер ости резервуари.", desc_ru: "Горизонтальный резервуар с защитным колодцем и люком-лазом.", meta: "КОМПАС-3D" },
+      { img: "images/model-rgs-long-cut.jpg", dark: true, cat: "sug", code: "РГС-L-К", badge: "Кесимда", title_uz: "Узун горизонтал резервуар (кесимда)", title_ru: "Длинный горизонтальный резервуар (в разрезе)", desc_uz: "Ички қаттиқлик қовурғалари, нарвон ва қувурлар жойлашуви кесимда.", desc_ru: "Внутренние рёбра жёсткости, лестница и внутренние патрубки в разрезе.", meta: "КОМПАС-3D / Разрез" },
+      { img: "images/model-rgs-full.jpg", dark: true, cat: "sug", code: "РГС-F", badge: "Тўлиқ", title_uz: "Горизонтал резервуар (тўлиқ кўриниш)", title_ru: "Горизонтальный резервуар (общий вид)", desc_uz: "Технологик патрубоклар ва эгарли таянчларга эга РГС модели.", desc_ru: "Модель РГС с технологическими патрубками и седловыми опорами.", meta: "КОМПАС-3D" },
+      { img: "images/model-rgs-cut.jpg", dark: true, cat: "sug", code: "РГС-К", badge: "Кесимда", title_uz: "Горизонтал резервуар (кесимда)", title_ru: "Горизонтальный резервуар (в разрезе)", desc_uz: "Ички нарвон, қувур ва ҳалқасимон қовурғалар тузилиши.", desc_ru: "Внутреннее устройство: лестница, труба и кольца жёсткости.", meta: "КОМПАС-3D / Разрез" },
+      { img: "images/model-vertical-vessel.jpg", dark: true, cat: "spec", code: "ВТ-3D", badge: "Вертикал", title_uz: "Вертикал технологик идиш", title_ru: "Вертикальный технологический сосуд", desc_uz: "Юқори хизмат майдончаси, тўсиқлар ва люклар билан.", desc_ru: "С верхней площадкой обслуживания, ограждениями и люками.", meta: "КОМПАС-3D" },
+      { img: "images/model-top-framed-vessel.jpg", dark: false, cat: "spec", code: "ВТ-Р", badge: "Рамали", title_uz: "Устки қисми мустаҳкамланган вертикал идиш", title_ru: "Вертикальный сосуд с усиленным верхом", desc_uz: "Кросс-балкали юқори қисм, люклар ва фланцли патрубоклар билан.", desc_ru: "С силовыми рёбрами сверху, двумя люками и фланцевыми патрубками.", meta: "КОМПАС-3D" },
+      { img: "images/model-hydro-apparatus.jpg", dark: true, cat: "equip", code: "ТА-3D", badge: "Аппарат", title_uz: "Конус патрубокли технологик аппарат", title_ru: "Технологический аппарат с конусными патрубками", desc_uz: "Ички цилиндрик бўлма ва қувур боғламаси (обвязка) билан.", desc_ru: "С внутренней обечайкой, конусными отводами и трубной обвязкой.", meta: "КОМПАС-3D" },
+      { img: "images/model-opalubka-vibro.jpg", dark: true, cat: "spec", code: "ОП-В", badge: "Оснастка", title_uz: "ЖБ қалип (Опалубка) вибратор билан", title_ru: "Опалубка ЖБИ с вибратором", desc_uz: "Қуйма темир-бетон маҳсулотлар учун вибраторли металл форма.", desc_ru: "Металлическая форма для ЖБИ с установленным вибратором.", meta: "КОМПАС-3D" },
+      { img: "images/model-opalubka-ring.jpg", dark: true, cat: "spec", code: "ОП-К", badge: "Оснастка", title_uz: "Ҳалқасимон қалип / оснастка", title_ru: "Кольцевая опалубка / оснастка", desc_uz: "Болтли бирикмали ва кўтариш қулоқларига эга металл форма.", desc_ru: "Металлическая форма с болтовыми соединениями и проушинами.", meta: "КОМПАС-3D" }
+    ];
+
+    const DRAWINGS = [
+      // SUG
+      { img: "images/draw-sug-100-dw.png", cat: "sug", code: "2026.СУГ.100.Г.2", badge: "100 м³", title_uz: "СУГ 100 м³ икки деворли ер ости резервуари", title_ru: "СУГ 100 м³ двухстенный подземный резервуар", desc_uz: "Ø3200 мм, икки деворли ер ости конструкцияси, штуцерлар жадвали ва строповка схемаси билан.", desc_ru: "Ø3200 мм, двухстенное подземное исполнение, таблица штуцеров и схема строповки.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-sug-25-v1.jpg", cat: "sug", code: "2026.СУГ.25.Г2", badge: "25 м³", title_uz: "Резервуар СУГ 25 м³ (1-вариант)", title_ru: "Резервуар СУГ 25 м³ (вариант 1)", desc_uz: "25,66 м³ номинал сиғим, 1,63 МПа ишчи босим, 8653 мм узунлик.", desc_ru: "25,66 м³ номинальный объём, рабочее давление 1,63 МПа, длина 8653 мм.", meta: "ВО / O'z DSt 1138:2017" },
+      { img: "images/draw-sug-25-v2.png", cat: "sug", code: "2026.СУГ.25.Г2", badge: "25 м³", title_uz: "Резервуар СУГ 25 м³ (2-вариант)", title_ru: "Резервуар СУГ 25 м³ (вариант 2)", desc_uz: "25,66 м³ сиғим, 8708 мм узунлик, техник тавсиф ва штуцерлар жадвали.", desc_ru: "25,66 м³, длина 8708 мм, техническая характеристика и таблица штуцеров.", meta: "ВО / O'z DSt 1138:2017" },
+      { img: "images/draw-rgs-25.jpg", cat: "sug", code: "РГС-25", badge: "25 м³", title_uz: "Резервуар РГС V=25 м³ (ер ости)", title_ru: "Резервуар РГС V=25 м³ (подземный)", desc_uz: "09Г2С-12, 1,56 МПа ишчи босим, 6880×2630×3600 мм.", desc_ru: "09Г2С-12, рабочее давление 1,56 МПа, габариты 6880×2630×3600 мм.", meta: "ЭП / ENTER STEEL" },
+      { img: "images/draw-sug-23-dw.png", cat: "sug", code: "2026.СУГ.23.Г.2", badge: "23 м³", title_uz: "СУГ 23 м³ икки деворли резервуар", title_ru: "СУГ 23 м³ двухстенный резервуар", desc_uz: "23,3 м³ корпус ва 1,9 м³ ташқи қобиқ, 8620 мм узунлик.", desc_ru: "23,3 м³ корпус и 1,9 м³ рубашка, длина 8620 мм.", meta: "ВО / ГОСТ Р 34347" },
+      { img: "images/draw-sug-20-dw-a.png", cat: "sug", code: "2025.СУГ.20.Г.2", badge: "20 м³", title_uz: "СУГ 20 м³ икки деворли ер ости (А)", title_ru: "СУГ 20 м³ двухстенный подземный (А)", desc_uz: "20,5 м³ корпус, 1,63 МПа ишчи босим, А (1:10) кўриниш билан.", desc_ru: "20,5 м³ корпус, рабочее давление 1,63 МПа, вид А (1:10).", meta: "ВО / ЕСКД" },
+      { img: "images/draw-sug-20-dw-b.png", cat: "sug", code: "2025.СУГ.20.Г", badge: "20 м³", title_uz: "СУГ 20 м³ икки деворли ер ости (Б)", title_ru: "СУГ 20 м³ двухстенный подземный (Б)", desc_uz: "2025 йилги таҳрирдаги икки деворли СУГ резервуари чизмаси.", desc_ru: "Чертёж двухстенного подземного резервуара СУГ редакции 2025 г.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-sug-16-v1.jpg", cat: "sug", code: "2026.СУГ.16.Г2", badge: "16 м³", title_uz: "Резервуар СУГ 16 м³", title_ru: "Резервуар СУГ 16 м³", desc_uz: "16,43 м³ номинал сиғим, 1,63 МПа ишчи босим, 5704 мм узунлик.", desc_ru: "16,43 м³ номинальный объём, рабочее давление 1,63 МПа, длина 5704 мм.", meta: "ВО / O'z DSt 1138:2017" },
+      { img: "images/draw-sug-15-dw.png", cat: "sug", code: "2026.СУГ.15.Г.2", badge: "15 м³", title_uz: "СУГ 15 м³ икки деворли резервуар", title_ru: "СУГ 15 м³ двухстенный резервуар", desc_uz: "14,8 м³ сиғим, икки деворли конструкция, 6275 кг бошланғич масса.", desc_ru: "14,8 м³, двухстенная конструкция, масса пустого 6275 кг.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-sug-12-dw.png", cat: "sug", code: "2026.СУГ.12.Г.2", badge: "12 м³", title_uz: "СУГ 12 м³ икки деворли ер ости", title_ru: "СУГ 12 м³ двухстенный подземный", desc_uz: "12,03 м³ корпус ва 1,3 м³ ташқи қобиқ.", desc_ru: "12,03 м³ корпус и 1,3 м³ рубашка.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-sug-10-v1.jpg", cat: "sug", code: "2026.СУГ.10.Г2", badge: "10 м³", title_uz: "Резервуар СУГ 10 м³", title_ru: "Резервуар СУГ 10 м³", desc_uz: "10,17 м³ сиғим, 1,63 МПа ишчи босим, «Б-Б» кесим билан.", desc_ru: "10,17 м³, рабочее давление 1,63 МПа, разрез «Б-Б».", meta: "ВО / O'z DSt 1138:2017" },
+      { img: "images/draw-sug-10-dw-2025.png", cat: "sug", code: "2025.СУГ.10.Г.2", badge: "10 м³", title_uz: "СУГ 10 м³ икки деворли ер ости (2025)", title_ru: "СУГ 10 м³ двухстенный подземный (2025)", desc_uz: "10,3 м³ корпус ва 1,3 м³ ташқи қобиқ.", desc_ru: "10,3 м³ корпус и 1,3 м³ рубашка.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-sug-10-dw-2026a.png", cat: "sug", code: "2026.СУГ.10.Г.2", badge: "10 м³", title_uz: "СУГ 10 м³ икки деворли ер ости (2026-А)", title_ru: "СУГ 10 м³ двухстенный подземный (2026-А)", desc_uz: "Икки деворли ер ости конструкция, тўлиқ штуцерлар жадвали.", desc_ru: "Двухстенная подземная конструкция с полной таблицей штуцеров.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-sug-10-dw-2026b.png", cat: "sug", code: "2026.СУГ.10.Г.2", badge: "10 м³", title_uz: "СУГ 10 м³ икки деворли (2026-Б)", title_ru: "СУГ 10 м³ двухстенный (2026-Б)", desc_uz: "10,54 м³ сиғим, икки деворли вариант.", desc_ru: "10,54 м³, двухстенный вариант исполнения.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-sug-10-sw-2026.png", cat: "sug", code: "2026.СУГ.10.Г.1", badge: "10 м³", title_uz: "СУГ 10 м³ бир деворли", title_ru: "СУГ 10 м³ одностенный", desc_uz: "10,3 м³ сиғим, бир деворли горизонтал СУГ резервуари.", desc_ru: "10,3 м³, одностенный горизонтальный резервуар СУГ.", meta: "ВО / ЕСКД" },
+
+      // Resivers
+      { img: "images/draw-resiver-24-689.jpg", cat: "resiver", code: "24-689-C", badge: "50 м³", title_uz: "Ҳаво ресивери 50 м³", title_ru: "Ресивер воздуха 50 м³", desc_uz: "Ø2400 мм, баландлиги 11 900 мм, 0,45–1,0 МПа, 09Г2С-12.", desc_ru: "Ø2400 мм, высота 11 900 мм, 0,45–1,0 МПа, сталь 09Г2С-12.", meta: "ЭП / ENTER STEEL" },
+      { img: "images/draw-resiver-10m3-horiz.png", cat: "resiver", code: "РВ-10000Г", badge: "10 м³", title_uz: "Ресивер 10 000 л (горизонтал)", title_ru: "Ресивер 10 000 л (горизонтальный)", desc_uz: "10 бар ишчи босим, 09Г2С, 8 мм девор, пайванд чок схемалари билан.", desc_ru: "10 бар, сталь 09Г2С, стенка 8 мм, со схемами разделки кромок.", meta: "UzTR.493-019:2025" },
+      { img: "images/draw-resiver-10m3-vert.jpg", cat: "resiver", code: "РВ-10000В", badge: "10 м³", title_uz: "Ҳаво ресивери 10 м³ (вертикал)", title_ru: "Ресивер воздуха 10 м³ (вертикальный)", desc_uz: "Ø2000 мм, 1,25 МПа ишчи босим, MW1 люк-лаз.", desc_ru: "Ø2000 мм, рабочее давление 1,25 МПа, люк-лаз MW1.", meta: "O'z DSt 1138:2017" },
+      { img: "images/draw-resiver-10m3-2100.png", cat: "resiver", code: "РВ-2100", badge: "10 м³", title_uz: "Ресивер 10 000 л (2100 серия)", title_ru: "Ресивер 10 000 л (серия 2100)", desc_uz: "Ø2422 мм ўлчамли 10 м³ ҳаво ресивери.", desc_ru: "Ресивер воздуха 10 м³ с габаритом Ø2422 мм.", meta: "UzTR.493-019:2025" },
+      { img: "images/draw-resiver-5000l.png", cat: "resiver", code: "РВ-5000", badge: "5 м³", title_uz: "Ресивер 5000 л", title_ru: "Ресивер 5000 л", desc_uz: "Ø1620 мм, 1,0 МПа, 09Г2С-12, MW1 люк-лаз.", desc_ru: "Ø1620 мм, 1,0 МПа, сталь 09Г2С-12, люк-лаз MW1.", meta: "O'z DSt 1138:2017" },
+      { img: "images/draw-resiver-3000l.png", cat: "resiver", code: "РВ-3000", badge: "3 м³", title_uz: "Ресивер 3000 л", title_ru: "Ресивер 3000 л", desc_uz: "Ø1312 мм, 1,0 МПа, 09Г2С-12, массаси 650 кг.", desc_ru: "Ø1312 мм, 1,0 МПа, 09Г2С-12, масса пустого 650 кг.", meta: "O'z DSt 1138:2017" },
+      { img: "images/draw-resiver-2000l-v2.png", cat: "resiver", code: "РВ-2000", badge: "2 м³", title_uz: "Ресивер 2000 л", title_ru: "Ресивер 2000 л", desc_uz: "Ø1012 мм, 10 бар, 09Г2С, 6 мм девор.", desc_ru: "Ø1012 мм, 10 бар, 09Г2С, стенка 6 мм.", meta: "UzTR.493-019:2025" },
+      { img: "images/draw-resiver-1000l-30bar.png", cat: "resiver", code: "РВ-1000-30", badge: "30 бар", title_uz: "Ресивер 1000 л (30 бар)", title_ru: "Ресивер 1000 л (30 бар)", desc_uz: "Ø824 мм, 30 бар ишчи босим, 37,5 бар гидросинов, 12 мм девор.", desc_ru: "Ø824 мм, 30 бар, гидроиспытание 37,5 бар, стенка 12 мм.", meta: "UzTR.493-019:2025" },
+      { img: "images/draw-resiver-1000l-10bar.png", cat: "resiver", code: "РВ-1000-10", badge: "10 бар", title_uz: "Ресивер 1000 л (10 бар)", title_ru: "Ресивер 1000 л (10 бар)", desc_uz: "Ø810 мм, 10 бар, 09Г2С, 5 мм девор, массаси 495,26 кг.", desc_ru: "Ø810 мм, 10 бар, 09Г2С, стенка 5 мм, масса 495,26 кг.", meta: "UzTR.493-019:2025" },
+      { img: "images/draw-resiver-500l-v2.png", cat: "resiver", code: "РВ500.0600.00.000", badge: "500 л", title_uz: "Ресивер 500 л", title_ru: "Ресивер 500 л", desc_uz: "Ø620 мм, 10 бар, 09Г2С, 6 мм девор, 227,92 кг.", desc_ru: "Ø620 мм, 10 бар, 09Г2С, стенка 6 мм, 227,92 кг.", meta: "UzTR.493-019:2025" },
+
+      // Buffer tanks
+      { img: "images/draw-bf2000.png", cat: "buffer", code: "БФ-2000", badge: "2000 л", title_uz: "Буферный бак 2000 литр", title_ru: "Буферный бак 2000 литров", desc_uz: "Иссиқлик аккумулятор, Ст3сп5, 4 бар, изоляция билан.", desc_ru: "Буферная ёмкость / теплоаккумулятор, Ст3сп5, 4 бар, с изоляцией.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-bf1500.jpg", cat: "buffer", code: "БФ-1500", badge: "1500 л", title_uz: "Буферный бак 1500 литр", title_ru: "Буферный бак 1500 литров", desc_uz: "Ø1200 мм, Ст3сп5, 4 бар, 40 мм изоляция, 249,93 кг.", desc_ru: "Ø1200 мм, Ст3сп5, 4 бар, изоляция 40 мм, 249,93 кг.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-bf1000.png", cat: "buffer", code: "БФ-1000", badge: "1000 л", title_uz: "Буферный бак 1000 литр", title_ru: "Буферный бак 1000 литров", desc_uz: "Ø800 мм, Ст3сп5, 4 бар, 189,58 кг.", desc_ru: "Ø800 мм, Ст3сп5, 4 бар, масса 189,58 кг.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-bf890.png", cat: "buffer", code: "БФ890.0800.00.000", badge: "890 л", title_uz: "Буферный бак 890 литр", title_ru: "Буферный бак 890 литров", desc_uz: "Ø806 мм, Ст3сп5, 4 бар, сгон/муфта жадваллари билан.", desc_ru: "Ø806 мм, Ст3сп5, 4 бар, с таблицами сгонов и муфт.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-bf876.png", cat: "buffer", code: "БФ876.0800.00.000", badge: "876 л", title_uz: "Буферный бак 876 литр", title_ru: "Буферный бак 876 литров", desc_uz: "Ø804 мм, Ст3сп5, 4 бар, 160 кг.", desc_ru: "Ø804 мм, Ст3сп5, 4 бар, масса 160 кг.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-bf750.png", cat: "buffer", code: "БФ750.0800.00.000", badge: "750 л", title_uz: "Буферный бак 750 литр", title_ru: "Буферный бак 750 литров", desc_uz: "Ø804 мм, Ст3сп5, 4 бар, 144,81 кг.", desc_ru: "Ø804 мм, Ст3сп5, 4 бар, масса 144,81 кг.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-bf745.jpg", cat: "buffer", code: "БФ-745", badge: "745 л", title_uz: "Буферный бак 745 литр", title_ru: "Буферный бак 745 литров", desc_uz: "Ø800 мм, 3D изометрия ва штуцерлар жойлашуви.", desc_ru: "Ø800 мм, с 3D-изометрией и привязками штуцеров.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-bf700.png", cat: "buffer", code: "БФ700.0800.00.000", badge: "700 л", title_uz: "Буферный бак 700 литр", title_ru: "Буферный бак 700 литров", desc_uz: "Ø804 мм, Ст3сп5, 4 бар, 8 та Ду50 муфта билан.", desc_ru: "Ø804 мм, Ст3сп5, 4 бар, с 8 муфтами Ду50.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-bf500.png", cat: "buffer", code: "БФ500.0600.00.000", badge: "500 л", title_uz: "Буферный бак 500 литр", title_ru: "Буферный бак 500 литров", desc_uz: "Ø600 мм, Ст3сп5, 4 бар, 95 кг.", desc_ru: "Ø600 мм, Ст3сп5, 4 бар, масса 95 кг.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-bf300.png", cat: "buffer", code: "БФ300.0600.00.000", badge: "300 л", title_uz: "Буферный бак 300 литр", title_ru: "Буферный бак 300 литров", desc_uz: "Ø600 мм, Ст3сп5, 4 бар, 62 кг.", desc_ru: "Ø600 мм, Ст3сп5, 4 бар, масса 62 кг.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-bf200.png", cat: "buffer", code: "БФ200.0550.00.000", badge: "200 л", title_uz: "Буферный бак 200 литр", title_ru: "Буферный бак 200 литров", desc_uz: "Ø550 мм, Ст3сп5, 4 бар, 50 кг.", desc_ru: "Ø550 мм, Ст3сп5, 4 бар, масса 50 кг.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-bf100.jpg", cat: "buffer", code: "БФ100.0400.00.000", badge: "100 л", title_uz: "Буферный бак 100 литр", title_ru: "Буферный бак 100 литров", desc_uz: "Ø400 мм, Ст3сп5, 4 бар, 32,47 кг.", desc_ru: "Ø400 мм, Ст3сп5, 4 бар, масса 32,47 кг.", meta: "ВО / ЕСКД" },
+
+      // Heat exchangers
+      { img: "images/draw-to-900tpg.jpg", cat: "heat", code: "900ТПГ", badge: "157 м²", title_uz: "Теплообменник 900ТПГ-1-6-М8-25-3-4", title_ru: "Теплообменник 900ТПГ-1-6-М8-25-3-4", desc_uz: "Мазут ва мой учун қобиқ-қувурли иссиқлик алмашиниш аппарати, AISI 321.", desc_ru: "Кожухотрубчатый теплообменник для мазута и масла, материал AISI 321.", meta: "СБ / O'z DSt 2772" },
+      { img: "images/draw-to-600tpg.jpg", cat: "heat", code: "600ТПГ", badge: "57,86 м²", title_uz: "Теплообменник 600ТПГ-1-6-М8-25-3-4", title_ru: "Теплообменник 600ТПГ-1-6-М8-25-3-4", desc_uz: "57,86 м² юзали қобиқ-қувурли теплообменник, AISI 321.", desc_ru: "Кожухотрубчатый теплообменник с поверхностью 57,86 м², AISI 321.", meta: "СБ / O'z DSt 2772" },
+
+      // Other
+      { img: "images/draw-silos-100t.jpg", cat: "other", code: "ES10.010.00.000 СБ", badge: "100 т", title_uz: "Цемент силоси 100 т (75 м³)", title_ru: "Силос цемента 100 т (75 м³)", desc_uz: "Металл таянч конструкцияси, нарвон ва хизмат майдончаси билан.", desc_ru: "С опорной металлоконструкцией, лестницей и площадкой обслуживания.", meta: "СБ / Ст3сп5" },
+      { img: "images/draw-methanol-5m3.jpg", cat: "other", code: "ES10.065.00.000 СБ", badge: "5 м³", title_uz: "Метанол сиғими 5 м³ (10 МПа)", title_ru: "Ёмкость для метанола 5 м³ (10 МПа)", desc_uz: "09Г2С-12, 10,0 МПа ишчи босим, 12,5 МПа гидросинов.", desc_ru: "Сталь 09Г2С-12, рабочее давление 10,0 МПа, гидроиспытание 12,5 МПа.", meta: "СБ / ENTER STEEL" },
+      { img: "images/draw-water-50m3.jpg", cat: "other", code: "V=50 м³", badge: "50 м³", title_uz: "Сув сақлаш сиғими 50 м³", title_ru: "Ёмкость для воды V=50 м³", desc_uz: "Ø3100 мм, 09Г2С-12, вертикал конструкция, строповка схемалари билан.", desc_ru: "Ø3100 мм, сталь 09Г2С-12, вертикальная конструкция со схемами строповки.", meta: "ВО / ЕСКД" },
+      { img: "images/draw-22-074.jpg", cat: "other", code: "22-074-C", badge: "12 м³", title_uz: "Ишлаб чиқариш-ёмғир оқова сиғими", title_ru: "Ёмкость производственно-дождевых стоков", desc_uz: "Ер ости ўрнатиш, 09Г2С-12, 12 м³ номинал ҳажм.", desc_ru: "Подземная установка, 09Г2С-12, номинальный объём 12 м³.", meta: "ЭП / ENTER STEEL" },
+      { img: "images/draw-22-083.jpg", cat: "other", code: "22-083-С", badge: "Дренаж", title_uz: "Ер ости дренаж сиғими", title_ru: "Ёмкость дренажная подземная", desc_uz: "Бензин ва дизель ёқилғиси учун ер ости дренаж сиғими.", desc_ru: "Подземная дренажная ёмкость для бензина и дизельного топлива.", meta: "СБ / ENTER STEEL" },
+      { img: "images/draw-opalubka-1000.jpg", cat: "other", code: "ES15.102.00.000СБ", badge: "Ø1000", title_uz: "Опалубка ЖБ Ø1000", title_ru: "Опалубка ЖБ в сборе Ø1000", desc_uz: "Темир-бетон ҳалқалар учун йиғма металл қалип, 845 кг.", desc_ru: "Сборная металлическая опалубка для ЖБ колец, масса 845 кг.", meta: "СБ / ГОСТ 14771-76" },
+      { img: "images/draw-opalubka-1500.jpg", cat: "other", code: "ES15.103.00.000СБ", badge: "Ø1500", title_uz: "Опалубка ЖБ Ø1500", title_ru: "Опалубка ЖБ в сборе Ø1500", desc_uz: "Темир-бетон ҳалқалар учун йиғма металл қалип, 1305 кг.", desc_ru: "Сборная металлическая опалубка для ЖБ колец, масса 1305 кг.", meta: "СБ / ГОСТ 14771-76" },
+      { img: "images/draw-opalubka-2200.jpg", cat: "other", code: "ES15.104.00.000СБ", badge: "Ø2200", title_uz: "Опалубка ЖБ Ø2200", title_ru: "Опалубка ЖБ в сборе Ø2200", desc_uz: "Темир-бетон ҳалқалар учун йиғма металл қалип, 1835 кг.", desc_ru: "Сборная металлическая опалубка для ЖБ колец, масса 1835 кг.", meta: "СБ / ГОСТ 14771-76" }
+    ];
+
+    let curLang = "uz";
+    let modelFilter = "all";
+    let drawingFilter = "all";
+
+    function applyLang() {
+      document.documentElement.lang = curLang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[curLang][key]) el.textContent = I18N[curLang][key];
+      });
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === curLang);
+      });
+      renderExperience();
+      renderModels();
+      renderDrawings();
+    }
+
+    function renderExperience() {
+      const box = document.getElementById("timeline");
+      box.innerHTML = EXPERIENCE.map(e => `
+        <div class="tl-item">
+          <div class="tl-top">
+            <div class="tl-company">${e.company}</div>
+            <div class="tl-date">${e.date}</div>
+          </div>
+          <div class="tl-role">${curLang === "uz" ? e.role_uz : e.role_ru}</div>
+          <div class="tl-dept">${curLang === "uz" ? e.dept_uz : e.dept_ru}</div>
+        </div>
+      `).join("");
+    }
+
+    function cardHTML(item, idx, type) {
+      const title = curLang === "uz" ? item.title_uz : item.title_ru;
+      const desc = curLang === "uz" ? item.desc_uz : item.desc_ru;
+      const more = I18N[curLang].more;
+      return `
+        <article class="card">
+          <div class="card-img-wrap ${item.dark ? "dark-bg" : ""}" onclick="openModal('${type}', ${idx})">
+            <span class="card-code">${item.code}</span>
+            <img src="${item.img}" alt="${title}" loading="lazy" />
+            <span class="card-badge">${item.badge}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${title}</div>
+            <div class="card-desc">${desc}</div>
+            <div class="card-foot">
+              <span class="card-meta">${item.meta}</span>
+              <button class="card-more" onclick="openModal('${type}', ${idx})">${more}</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderModels() {
+      const grid = document.getElementById("modelsGrid");
+      const list = MODELS.map((m, i) => ({ m, i })).filter(({ m }) => modelFilter === "all" || m.cat === modelFilter);
+      grid.innerHTML = list.map(({ m, i }) => cardHTML(m, i, "model")).join("");
+    }
+
+    function renderDrawings() {
+      const grid = document.getElementById("drawingsGrid");
+      const list = DRAWINGS.map((d, i) => ({ d, i })).filter(({ d }) => drawingFilter === "all" || d.cat === drawingFilter);
+      grid.innerHTML = list.map(({ d, i }) => cardHTML(d, i, "drawing")).join("");
+    }
+
+    function openModal(type, idx) {
+      const item = type === "model" ? MODELS[idx] : DRAWINGS[idx];
+      const title = curLang === "uz" ? item.title_uz : item.title_ru;
+      const desc = curLang === "uz" ? item.desc_uz : item.desc_ru;
+      document.getElementById("modalImgWrap").className = "modal-img-wrap" + (item.dark ? " dark-bg" : "");
+      document.getElementById("modalImg").src = item.img;
+      document.getElementById("modalImg").alt = title;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = desc;
+      document.getElementById("modalMeta").textContent = `${item.code} • ${item.badge} • ${item.meta}`;
+      document.getElementById("modal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("modal").addEventListener("click", e => {
+      if (e.target.id === "modal") closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        curLang = btn.dataset.lang;
+        applyLang();
+      });
+    });
+
+    document.querySelectorAll("#modelFilters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#modelFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        modelFilter = btn.dataset.filter;
+        renderModels();
+      });
+    });
+
+    document.querySelectorAll("#drawingFilters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#drawingFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        drawingFilter = btn.dataset.filter;
+        renderDrawings();
+      });
+    });
+
+    applyLang();
+  </script>
+</body>
+</html>
